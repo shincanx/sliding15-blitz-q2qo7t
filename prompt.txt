@@ -1,0 +1,14 @@
+Sliding 15-Puzzle Blitz: Fastest Solver (make.fun bounty
+u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012).
+
+Build a Python 3.13 program (main.py at the repository root, standard
+library only) that reads one input file /input/<id>.in holding 1 to 14
+4x4 sliding-puzzle boards back to back (four lines of four integers per
+board, 0 is the blank, every board solvable, shortest solution at most
+60 single-tile slides) and writes /output/<id>.out with one line per
+board: the fewest single-tile slides that solve it, proven optimal by
+the program's own exact search. Each run has a 1.92 second wall-time
+cap including Python start; entries are ranked by CPU time among those
+passing every hidden test. The repository (at most 1 MiB) may hold
+precomputed pattern-database tables as text. Submit as a public GitHub
+repository plus commit SHA with the transcript bundle.
