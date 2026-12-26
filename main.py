@@ -286,8 +286,10 @@ def solve(board):
 # ------------------------------------------------------------------- io
 
 def main():
-    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.environ.setdefault("MAKEFUN_INPUT_DIR", "/input")
+    os.environ.setdefault("MAKEFUN_OUTPUT_DIR", "/output")
+    in_dir = os.environ["MAKEFUN_INPUT_DIR"]
+    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
     try:
         names = [n for n in os.listdir(in_dir) if n.endswith(".in")]
     except OSError:
@@ -305,8 +307,9 @@ def main():
         board = [int(x) for x in numbers[start:start + 16]]
         answers.append(str(solve(board)))
     os.makedirs(out_dir, exist_ok=True)
-    out_name = name[:-3] + ".out"
-    with open(os.path.join(out_dir, out_name), "w") as fh:
+    out_name = os.path.basename(name)[:-3] + ".out"
+    with open(os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"],
+                           out_name), "w") as fh:
         if answers:
             fh.write("\n".join(answers) + "\n")
 
